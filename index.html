@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noble Beauty — Салон красоты в Алматы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #FDFAFA;
+      --pink-1:    #F8E8E8;
+      --pink-2:    #F0D0D0;
+      --pink-3:    #E8C0C0;
+      --gold:      #C9A84C;
+      --gold-dk:   #B8963E;
+      --gold-lt:   #E2C97A;
+      --burg:      #3D1A1A;
+      --rose:      #A03060;
+      --rose-lt:   #C06080;
+      --muted:     #7A4A55;
+      --card-bg:   #FFFFFF;
+      --serif:     'Playfair Display', Georgia, serif;
+      --script:    'Dancing Script', cursive;
+      --sans:      'Inter', system-ui, sans-serif;
+      --radius:    16px;
+      --shadow-sm: 0 2px 10px rgba(160,48,96,.08);
+      --shadow-md: 0 6px 24px rgba(160,48,96,.12);
+      --shadow-lg: 0 12px 40px rgba(160,48,96,.16);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--burg);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--pink-1); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ════════════════════════════════
+       NAVIGATION
+    ════════════════════════════════ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(253,250,250,.93);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,.25);
+      padding: 0 32px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-brand-circle {
+      width: 36px;
+      height: 36px;
+      background: radial-gradient(circle at 40% 35%, #FDEEF2, #F4C5D0);
+      border-radius: 50%;
+      border: 1.5px solid rgba(201,168,76,.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: .6rem;
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1.1;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .nav-brand-text {
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--burg);
+      letter-spacing: .02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 24px;
+      transition: color .2s, background .2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-dk); background: rgba(201,168,76,.1); }
+
+    .nav-links .nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+      color: #fff !important;
+      font-weight: 600;
+      box-shadow: 0 3px 12px rgba(201,168,76,.4);
+      transition: transform .2s, box-shadow .2s !important;
+    }
+
+    .nav-links .nav-cta:hover {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk)) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201,168,76,.5) !important;
+    }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--burg);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 66px 0 auto 0;
+      background: rgba(253,250,250,.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,.25);
+      padding: 16px 24px 24px;
+      z-index: 199;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-size: .9375rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      transition: background .2s, color .2s;
+    }
+
+    .mobile-menu a:hover { background: var(--pink-1); color: var(--rose); }
+
+    .mobile-menu .mob-cta {
+      margin-top: 8px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+      color: #fff !important;
+      text-align: center;
+      font-weight: 600;
+      border-radius: 24px;
+    }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 66px);
+      background: linear-gradient(150deg, #F8E8E8 0%, #F4DCDC 25%, #F0D0D0 55%, #ECC4C4 80%, #E8BCBC 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 64px 24px 72px;
+    }
+
+    /* subtle radial glow */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255,240,245,.7) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* floral corners */
+    .floral {
+      position: absolute;
+      pointer-events: none;
+      opacity: .7;
+    }
+
+    .floral-tl { top: 0; left: 0; width: clamp(200px,26vw,340px); }
+    .floral-tr { top: 0; right: 0; width: clamp(200px,26vw,340px); transform: scaleX(-1); }
+    .floral-bl { bottom: 0; left: 0; width: clamp(150px,20vw,260px); transform: scaleY(-1); opacity: .5; }
+    .floral-br { bottom: 0; right: 0; width: clamp(150px,20vw,260px); transform: scale(-1,-1); opacity: .5; }
+
+    /* hero content */
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .hero-logo-wrap {
+      width: clamp(155px,22vw,210px);
+      height: clamp(155px,22vw,210px);
+      margin: 0 auto 36px;
+      background: radial-gradient(circle at 38% 32%, #FFF0F4, #F8D8E4);
+      border-radius: 50%;
+      border: 2.5px solid rgba(201,168,76,.45);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 20px;
+      animation: logoFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    .hero-logo-name {
+      font-family: var(--serif);
+      font-size: clamp(1rem, 2.2vw, 1.375rem);
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1.15;
+      letter-spacing: .03em;
+    }
+
+    .hero-logo-sub {
+      font-family: var(--script);
+      font-size: clamp(.75rem, 1.6vw, .9375rem);
+      color: var(--rose-lt);
+      font-style: italic;
+    }
+
+    .hero-eyebrow {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 600;
+      color: var(--burg);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hero-h1 em { font-style: italic; color: var(--rose-lt); }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ════════════════════════════════
+       BUTTONS
+    ════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--sans);
+      font-size: .9375rem;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 32px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-lt), var(--gold), var(--gold-dk));
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(201,168,76,.45);
+    }
+
+    .btn-gold:hover { box-shadow: 0 8px 28px rgba(201,168,76,.55); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--burg);
+      border: 1.5px solid rgba(201,168,76,.5);
+    }
+
+    .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,.07); }
+
+    /* ════════════════════════════════
+       DIVIDER
+    ════════════════════════════════ */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--gold-lt) 50%, var(--gold) 70%, transparent 100%);
+    }
+
+    .divider-floral {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 40px;
+    }
+
+    .divider-floral::before,
+    .divider-floral::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .divider-floral::after {
+      background: linear-gradient(270deg, transparent, var(--gold));
+    }
+
+    /* ════════════════════════════════
+       SECTIONS COMMON
+    ════════════════════════════════ */
+    .section { padding: 88px 24px; }
+
+    .section-pink { background: linear-gradient(160deg, var(--pink-1) 0%, #FAF2F2 100%); }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    .sec-header { text-align: center; margin-bottom: 56px; }
+
+    .sec-label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 600;
+      color: var(--burg);
+      line-height: 1.22;
+    }
+
+    .sec-title em { font-style: italic; color: var(--rose-lt); }
+
+    /* ════════════════════════════════
+       SERVICES / PRICE TABS
+    ════════════════════════════════ */
+    .tabs-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 44px;
+    }
+
+    .tab-btn {
+      font-family: var(--sans);
+      font-size: .8125rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(248,232,232,.9);
+      border: 1.5px solid rgba(240,208,208,.9);
+      padding: 9px 20px;
+      border-radius: 28px;
+      cursor: pointer;
+      transition: all .2s ease;
+      white-space: nowrap;
+      letter-spacing: .01em;
+    }
+
+    .tab-btn:hover { border-color: var(--gold-lt); color: var(--gold-dk); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-lt), var(--gold), var(--gold-dk));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(201,168,76,.4);
+    }
+
+    .tab-pane { display: none; animation: fadeTab .3s ease; }
+    .tab-pane.active { display: block; }
+
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .price-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(240,208,208,.7);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .2s, transform .2s, border-color .2s;
+      cursor: default;
+    }
+
+    .price-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+      border-color: rgba(201,168,76,.35);
+    }
+
+    .price-name {
+      font-size: .9375rem;
+      color: var(--burg);
+      line-height: 1.45;
+    }
+
+    .price-amount {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold-dk);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════
+       ABOUT / FEATURES
+    ════════════════════════════════ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: .9375rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .feat-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(240,208,208,.7);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .feat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+
+    .feat-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--pink-1), var(--pink-2));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      border: 1.5px solid rgba(201,168,76,.3);
+    }
+
+    .feat-title {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--burg);
+      margin-bottom: 6px;
+    }
+
+    .feat-desc {
+      font-size: .8125rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ════════════════════════════════
+       CONTACTS
+    ════════════════════════════════ */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .contact-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(240,208,208,.7);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-card h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--burg);
+      margin-bottom: 24px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 18px;
+    }
+
+    .info-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--pink-1), var(--pink-2));
+      border-radius: 10px;
+      border: 1px solid rgba(201,168,76,.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-body { flex: 1; padding-top: 2px; }
+
+    .info-label {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gold-dk);
+      margin-bottom: 3px;
+    }
+
+    .info-value {
+      font-size: .9375rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .access-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(248,232,232,.9), rgba(240,208,208,.7));
+      border: 1.5px solid rgba(201,168,76,.35);
+      border-radius: 28px;
+      padding: 9px 18px;
+      font-size: .8125rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-top: 24px;
+    }
+
+    .btn-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-family: var(--sans);
+      font-size: .9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+    }
+
+    .btn-block:hover { transform: translateY(-2px); }
+
+    .btn-ig {
+      background: linear-gradient(135deg, #F4C0D0, #C06080, #A03060);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(160,48,96,.3);
+    }
+
+    .btn-ig:hover { box-shadow: 0 8px 28px rgba(160,48,96,.45); }
+
+    .btn-2gis {
+      background: linear-gradient(135deg, var(--gold-lt), var(--gold), var(--gold-dk));
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(201,168,76,.35);
+    }
+
+    .btn-2gis:hover { box-shadow: 0 8px 28px rgba(201,168,76,.5); }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #25D366, #1ebe57, #128C7E);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(37,211,102,.3);
+    }
+
+    .btn-wa:hover { box-shadow: 0 8px 28px rgba(37,211,102,.45); }
+
+    /* ════════════════════════════════
+       FOOTER
+    ════════════════════════════════ */
+    footer {
+      background: var(--burg);
+      padding: 52px 24px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: .04em;
+    }
+
+    .footer-script {
+      font-family: var(--script);
+      font-size: 1.0625rem;
+      color: rgba(201,168,76,.65);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 22px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: .8125rem;
+      color: rgba(255,255,255,.5);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: .78rem;
+      color: rgba(255,255,255,.3);
+    }
+
+    /* ════════════════════════════════
+       ANIMATIONS
+    ════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contacts-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .section { padding: 64px 20px; }
+      .feat-grid { grid-template-columns: 1fr 1fr; }
+      .price-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 48px 20px 60px; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .contact-card { padding: 28px 22px; }
+      .nav { padding: 0 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transition: none; }
+      .hero-logo-wrap { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     NAVIGATION
+══════════════════════════════════ -->
+<nav class="nav" role="navigation" aria-label="Основная навигация">
+  <a href="#top" class="nav-brand" aria-label="Noble Beauty — главная">
+    <div class="nav-brand-circle" aria-hidden="true">NB</div>
+    <span class="nav-brand-text">Noble Beauty</span>
+  </a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="#services">Услуги и цены</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+    <li>
+      <a href="https://www.instagram.com/noble_beauty_almaty_"
+         target="_blank" rel="noopener noreferrer"
+         class="nav-cta">Записаться</a>
+    </li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Мобильное меню">
+  <a href="#services" id="mob-services">Услуги и цены</a>
+  <a href="#about"    id="mob-about">О нас</a>
+  <a href="#contacts" id="mob-contacts">Контакты</a>
+  <a href="https://www.instagram.com/noble_beauty_almaty_"
+     target="_blank" rel="noopener noreferrer"
+     class="mob-cta">Записаться</a>
+</nav>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section class="hero" id="top" aria-label="Noble Beauty — салон красоты в Алматы">
+
+  <!-- Floral corner — top left -->
+  <div class="floral floral-tl" aria-hidden="true">
+    <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- large rose -->
+      <g opacity=".9">
+        <!-- leaves -->
+        <ellipse cx="90" cy="200" rx="52" ry="19" fill="#E0B0BA" opacity=".55" transform="rotate(-35,90,200)"/>
+        <ellipse cx="55" cy="225" rx="46" ry="16" fill="#D4A0AE" opacity=".5"  transform="rotate(-65,55,225)"/>
+        <ellipse cx="135" cy="215" rx="44" ry="15" fill="#E0B0BA" opacity=".48" transform="rotate(10,135,215)"/>
+        <!-- stem -->
+        <path d="M92 175 Q97 215 102 275" stroke="#C090A0" stroke-width="2.5" fill="none" opacity=".5"/>
+        <path d="M92 175 Q64 198 40 218" stroke="#C09090" stroke-width="2"   fill="none" opacity=".45"/>
+        <!-- outer petals -->
+        <ellipse cx="92" cy="138" rx="30" ry="21" fill="#F2BCCA" opacity=".7"  transform="rotate(-22,92,138)"/>
+        <ellipse cx="122" cy="150" rx="27" ry="20" fill="#ECAFC0" opacity=".65" transform="rotate(32,122,150)"/>
+        <ellipse cx="62"  cy="150" rx="27" ry="20" fill="#F2BCCA" opacity=".65" transform="rotate(-72,62,150)"/>
+        <ellipse cx="80"  cy="112" rx="24" ry="19" fill="#F2BCCA" opacity=".7"  transform="rotate(8,80,112)"/>
+        <ellipse cx="108" cy="122" rx="24" ry="19" fill="#ECAFC0" opacity=".65" transform="rotate(-42,108,122)"/>
+        <!-- mid petals -->
+        <ellipse cx="92" cy="136" rx="18" ry="13" fill="#FBD8E8" opacity=".8"/>
+        <ellipse cx="97" cy="128" rx="13" ry="10" fill="#FBD8E8" opacity=".85" transform="rotate(18,97,128)"/>
+        <!-- center -->
+        <circle cx="92" cy="136" r="9"  fill="#C9A84C" opacity=".45"/>
+        <circle cx="92" cy="136" r="5"  fill="#B8963E" opacity=".5"/>
+        <circle cx="92" cy="136" r="2.5" fill="#A07830" opacity=".4"/>
+      </g>
+      <!-- small bud -->
+      <g opacity=".75">
+        <path d="M170 92 Q178 115 175 142" stroke="#C09090" stroke-width="1.5" fill="none" opacity=".45"/>
+        <ellipse cx="168" cy="84" rx="13" ry="10" fill="#F2BCCA" opacity=".65" transform="rotate(-18,168,84)"/>
+        <ellipse cx="176" cy="90" rx="11" ry="9"  fill="#ECAFC0" opacity=".58" transform="rotate(28,176,90)"/>
+        <ellipse cx="164" cy="90" rx="10" ry="8"  fill="#F2BCCA" opacity=".55" transform="rotate(-55,164,90)"/>
+        <circle  cx="169" cy="88" r="5"   fill="#FBD8E8" opacity=".7"/>
+        <circle  cx="169" cy="88" r="2.5" fill="#C9A84C" opacity=".4"/>
+      </g>
+      <!-- tiny blossom -->
+      <g opacity=".6">
+        <circle cx="225" cy="58" r="12" fill="#F2BCCA" opacity=".45"/>
+        <circle cx="225" cy="58" r="7"  fill="#FBD8E8" opacity=".55"/>
+        <circle cx="225" cy="58" r="3"  fill="#C9A84C" opacity=".4"/>
+        <path d="M225 68 Q230 85 228 105" stroke="#C09090" stroke-width="1.5" fill="none" opacity=".35"/>
+      </g>
+      <!-- scattered leaves -->
+      <ellipse cx="155" cy="110" rx="20" ry="8"  fill="#D4A0AE" opacity=".4"  transform="rotate(-48,155,110)"/>
+      <ellipse cx="185" cy="135" rx="18" ry="7"  fill="#E0B0BA" opacity=".35" transform="rotate(22,185,135)"/>
+      <ellipse cx="260" cy="90"  rx="16" ry="6"  fill="#D4A0AE" opacity=".3"  transform="rotate(-10,260,90)"/>
+      <!-- gold dots -->
+      <circle cx="30"  cy="85"  r="3.5" fill="#C9A84C" opacity=".5"/>
+      <circle cx="195" cy="48"  r="2.5" fill="#C9A84C" opacity=".4"/>
+      <circle cx="240" cy="110" r="2"   fill="#C9A84C" opacity=".35"/>
+      <circle cx="290" cy="75"  r="3"   fill="#B8963E" opacity=".3"/>
+      <circle cx="310" cy="130" r="2"   fill="#C9A84C" opacity=".25"/>
+      <!-- thin tendrils -->
+      <path d="M200 160 Q230 140 260 155" stroke="#C09090" stroke-width="1" fill="none" opacity=".3" stroke-dasharray="4 4"/>
+      <path d="M140 60 Q160 40 185 55"   stroke="#C09090" stroke-width="1" fill="none" opacity=".3" stroke-dasharray="4 4"/>
+    </svg>
+  </div>
+
+  <!-- Floral corner — top right (mirror) -->
+  <div class="floral floral-tr" aria-hidden="true">
+    <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g opacity=".9">
+        <ellipse cx="90" cy="200" rx="52" ry="19" fill="#E0B0BA" opacity=".55" transform="rotate(-35,90,200)"/>
+        <ellipse cx="55" cy="225" rx="46" ry="16" fill="#D4A0AE" opacity=".5"  transform="rotate(-65,55,225)"/>
+        <ellipse cx="135" cy="215" rx="44" ry="15" fill="#E0B0BA" opacity=".48" transform="rotate(10,135,215)"/>
+        <path d="M92 175 Q97 215 102 275" stroke="#C09090" stroke-width="2.5" fill="none" opacity=".5"/>
+        <path d="M92 175 Q64 198 40 218" stroke="#C09090" stroke-width="2"   fill="none" opacity=".45"/>
+        <ellipse cx="92" cy="138" rx="30" ry="21" fill="#F2BCCA" opacity=".7"  transform="rotate(-22,92,138)"/>
+        <ellipse cx="122" cy="150" rx="27" ry="20" fill="#ECAFC0" opacity=".65" transform="rotate(32,122,150)"/>
+        <ellipse cx="62"  cy="150" rx="27" ry="20" fill="#F2BCCA" opacity=".65" transform="rotate(-72,62,150)"/>
+        <ellipse cx="80"  cy="112" rx="24" ry="19" fill="#F2BCCA" opacity=".7"  transform="rotate(8,80,112)"/>
+        <ellipse cx="108" cy="122" rx="24" ry="19" fill="#ECAFC0" opacity=".65" transform="rotate(-42,108,122)"/>
+        <ellipse cx="92" cy="136" rx="18" ry="13" fill="#FBD8E8" opacity=".8"/>
+        <ellipse cx="97" cy="128" rx="13" ry="10" fill="#FBD8E8" opacity=".85" transform="rotate(18,97,128)"/>
+        <circle cx="92" cy="136" r="9"   fill="#C9A84C" opacity=".45"/>
+        <circle cx="92" cy="136" r="5"   fill="#B8963E" opacity=".5"/>
+        <circle cx="92" cy="136" r="2.5" fill="#A07830" opacity=".4"/>
+      </g>
+      <g opacity=".75">
+        <path d="M170 92 Q178 115 175 142" stroke="#C09090" stroke-width="1.5" fill="none" opacity=".45"/>
+        <ellipse cx="168" cy="84" rx="13" ry="10" fill="#F2BCCA" opacity=".65" transform="rotate(-18,168,84)"/>
+        <ellipse cx="176" cy="90" rx="11" ry="9"  fill="#ECAFC0" opacity=".58" transform="rotate(28,176,90)"/>
+        <ellipse cx="164" cy="90" rx="10" ry="8"  fill="#F2BCCA" opacity=".55" transform="rotate(-55,164,90)"/>
+        <circle cx="169" cy="88" r="5"   fill="#FBD8E8" opacity=".7"/>
+        <circle cx="169" cy="88" r="2.5" fill="#C9A84C" opacity=".4"/>
+      </g>
+      <g opacity=".6">
+        <circle cx="225" cy="58" r="12" fill="#F2BCCA" opacity=".45"/>
+        <circle cx="225" cy="58" r="7"  fill="#FBD8E8" opacity=".55"/>
+        <circle cx="225" cy="58" r="3"  fill="#C9A84C" opacity=".4"/>
+        <path d="M225 68 Q230 85 228 105" stroke="#C09090" stroke-width="1.5" fill="none" opacity=".35"/>
+      </g>
+      <ellipse cx="155" cy="110" rx="20" ry="8"  fill="#D4A0AE" opacity=".4"  transform="rotate(-48,155,110)"/>
+      <ellipse cx="185" cy="135" rx="18" ry="7"  fill="#E0B0BA" opacity=".35" transform="rotate(22,185,135)"/>
+      <circle cx="30"  cy="85"  r="3.5" fill="#C9A84C" opacity=".5"/>
+      <circle cx="195" cy="48"  r="2.5" fill="#C9A84C" opacity=".4"/>
+      <circle cx="240" cy="110" r="2"   fill="#C9A84C" opacity=".35"/>
+    </svg>
+  </div>
+
+  <!-- Floral — bottom left -->
+  <div class="floral floral-bl" aria-hidden="true">
+    <svg viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="65" cy="110" rx="42" ry="15" fill="#E0B0BA" opacity=".5"  transform="rotate(22,65,110)"/>
+      <ellipse cx="95" cy="88"  rx="36" ry="14" fill="#D4A0AE" opacity=".45" transform="rotate(-18,95,88)"/>
+      <ellipse cx="64" cy="64"  rx="22" ry="16" fill="#F2BCCA" opacity=".62" transform="rotate(-12,64,64)"/>
+      <ellipse cx="90" cy="58"  rx="20" ry="15" fill="#ECAFC0" opacity=".57" transform="rotate(26,90,58)"/>
+      <ellipse cx="40" cy="55"  rx="20" ry="15" fill="#F2BCCA" opacity=".57" transform="rotate(-44,40,55)"/>
+      <ellipse cx="64" cy="62"  rx="12" ry="9"  fill="#FBD8E8" opacity=".75"/>
+      <circle  cx="64" cy="62" r="6"   fill="#C9A84C" opacity=".42"/>
+      <circle  cx="64" cy="62" r="3"   fill="#B8963E" opacity=".45"/>
+      <ellipse cx="150" cy="50" rx="14" ry="6"  fill="#D4A0AE" opacity=".35" transform="rotate(-30,150,50)"/>
+      <circle cx="190" cy="65"  r="3"   fill="#C9A84C" opacity=".35"/>
+      <circle cx="170" cy="95"  r="2"   fill="#C9A84C" opacity=".3"/>
+      <path d="M100 70 Q125 55 150 68" stroke="#C09090" stroke-width="1" fill="none" opacity=".28" stroke-dasharray="3 4"/>
+    </svg>
+  </div>
+
+  <!-- Floral — bottom right -->
+  <div class="floral floral-br" aria-hidden="true">
+    <svg viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="65" cy="110" rx="42" ry="15" fill="#E0B0BA" opacity=".5"  transform="rotate(22,65,110)"/>
+      <ellipse cx="95" cy="88"  rx="36" ry="14" fill="#D4A0AE" opacity=".45" transform="rotate(-18,95,88)"/>
+      <ellipse cx="64" cy="64"  rx="22" ry="16" fill="#F2BCCA" opacity=".62" transform="rotate(-12,64,64)"/>
+      <ellipse cx="90" cy="58"  rx="20" ry="15" fill="#ECAFC0" opacity=".57" transform="rotate(26,90,58)"/>
+      <ellipse cx="40" cy="55"  rx="20" ry="15" fill="#F2BCCA" opacity=".57" transform="rotate(-44,40,55)"/>
+      <ellipse cx="64" cy="62"  rx="12" ry="9"  fill="#FBD8E8" opacity=".75"/>
+      <circle  cx="64" cy="62" r="6"   fill="#C9A84C" opacity=".42"/>
+      <circle  cx="64" cy="62" r="3"   fill="#B8963E" opacity=".45"/>
+    </svg>
+  </div>
+
+  <!-- Content -->
+  <div class="hero-inner">
+    <!-- Logo circle -->
+    <div class="hero-logo-wrap" role="img" aria-label="Логотип Noble Beauty">
+      <div class="hero-logo-name">Noble<br>Beauty</div>
+      <div class="hero-logo-sub">beauty &amp; care</div>
+    </div>
+
+    <p class="hero-eyebrow">Салон красоты · Алматы</p>
+
+    <h1 class="hero-h1">
+      Ваша красота —<br>
+      <em>наше призвание</em>
+    </h1>
+
+    <p class="hero-sub">
+      Маникюр, педикюр, волосы, ресницы, брови, макияж и депиляция.<br>
+      Пн–Вс 09:00–20:00 · По предварительной записи
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://api.whatsapp.com/send/?phone=77020474628&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C+%D1%85%D0%BE%D1%87%D1%83+%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F&type=phone_number&app_absent=0"
+         target="_blank" rel="noopener noreferrer"
+         class="btn btn-gold"
+         aria-label="Записаться через WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+        </svg>
+        Записаться в WhatsApp
+      </a>
+      <a href="#services" class="btn btn-outline">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+        Прайс-лист
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- gold divider with ornament -->
+<div class="divider-floral">
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+    <circle cx="14" cy="14" r="5"  fill="#C9A84C" opacity=".7"/>
+    <circle cx="14" cy="14" r="2"  fill="#B8963E"/>
+    <circle cx="4"  cy="14" r="2"  fill="#C9A84C" opacity=".5"/>
+    <circle cx="24" cy="14" r="2"  fill="#C9A84C" opacity=".5"/>
+    <circle cx="14" cy="4"  r="2"  fill="#C9A84C" opacity=".5"/>
+    <circle cx="14" cy="24" r="2"  fill="#C9A84C" opacity=".5"/>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════════
+     SERVICES & PRICES
+══════════════════════════════════ -->
+<section class="section" id="services" aria-labelledby="svc-title">
+  <div class="container">
+
+    <div class="sec-header reveal">
+      <p class="sec-label">Прайс-лист 2025</p>
+      <h2 class="sec-title" id="svc-title">Наши <em>услуги</em></h2>
+    </div>
+
+    <div class="tabs-wrap reveal" role="tablist" aria-label="Категории услуг">
+      <button class="tab-btn active" role="tab" aria-selected="true"  aria-controls="tab-mani"   data-tab="mani"   id="btn-mani">Маникюр</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-pedi"   data-tab="pedi"   id="btn-pedi">Педикюр</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-hair"   data-tab="hair"   id="btn-hair">Волосы</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-lashes" data-tab="lashes" id="btn-lashes">Ресницы и Брови</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-makeup" data-tab="makeup" id="btn-makeup">Макияж</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-depil"  data-tab="depil"  id="btn-depil">Депиляция</button>
+    </div>
+
+    <!-- Маникюр -->
+    <div class="tab-pane active" id="tab-mani" role="tabpanel" aria-labelledby="btn-mani">
+      <div class="price-grid">
+        <div class="price-card"><span class="price-name">Маникюр без покрытия</span><span class="price-amount">4 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Маникюр + укрепление + гель-покрытие</span><span class="price-amount">7 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Японский маникюр</span><span class="price-amount">6 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Наращивание ногтей</span><span class="price-amount">11 000–13 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Коррекция наращивания</span><span class="price-amount">8 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Снятие гель-покрытия без последующего</span><span class="price-amount">1 500 ₸</span></div>
+        <div class="price-card"><span class="price-name">Снятие гель-покрытия с покрытием</span><span class="price-amount">1 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Снятие наращенных ногтей</span><span class="price-amount">3 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Ремонт 1-го ногтя</span><span class="price-amount">1 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Слайдер (1 ноготок)</span><span class="price-amount">500 ₸</span></div>
+        <div class="price-card"><span class="price-name">Покрытие лаком</span><span class="price-amount">1 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Дизайн ногтей / Френч</span><span class="price-amount">1 000–3 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Холодный парафин</span><span class="price-amount">1 500 ₸</span></div>
+      </div>
+    </div>
+
+    <!-- Педикюр -->
+    <div class="tab-pane" id="tab-pedi" role="tabpanel" aria-labelledby="btn-pedi">
+      <div class="price-grid">
+        <div class="price-card"><span class="price-name">Педикюр</span><span class="price-amount">8 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Педикюр + гель-покрытие</span><span class="price-amount">9 500 ₸</span></div>
+        <div class="price-card"><span class="price-name">Покрытие лаком</span><span class="price-amount">1 000 ₸</span></div>
+      </div>
+    </div>
+
+    <!-- Волосы -->
+    <div class="tab-pane" id="tab-hair" role="tabpanel" aria-labelledby="btn-hair">
+      <div class="price-grid">
+        <div class="price-card"><span class="price-name">Укладка</span><span class="price-amount">от 5 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Прическа</span><span class="price-amount">от 8 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Локоны</span><span class="price-amount">от 7 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Стрижка</span><span class="price-amount">от 5 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Окрашивание в один тон</span><span class="price-amount">от 12 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Окрашивание корней</span><span class="price-amount">от 10 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Сложное окрашивание</span><span class="price-amount">от 30 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Пилинг кожи головы</span><span class="price-amount">10 000–15 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Счастье для волос</span><span class="price-amount">8 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Полировка волос</span><span class="price-amount">8 000 ₸</span></div>
+      </div>
+    </div>
+
+    <!-- Ресницы и Брови -->
+    <div class="tab-pane" id="tab-lashes" role="tabpanel" aria-labelledby="btn-lashes">
+      <div class="price-grid">
+        <div class="price-card"><span class="price-name">Классика</span><span class="price-amount">10 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Объём 2D/3D</span><span class="price-amount">11 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Объём 4D</span><span class="price-amount">12 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Объём 5D/6D</span><span class="price-amount">13 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Мега объём от 7D</span><span class="price-amount">14 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Коррекция наращивания ресниц</span><span class="price-amount">8 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Снятие без перенаращивания</span><span class="price-amount">1 500 ₸</span></div>
+        <div class="price-card"><span class="price-name">Снятие с перенаращиванием</span><span class="price-amount">1 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Ламинирование ресниц / бровей</span><span class="price-amount">9 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Коррекция бровей</span><span class="price-amount">2 500 ₸</span></div>
+        <div class="price-card"><span class="price-name">Окрашивание бровей</span><span class="price-amount">2 500 ₸</span></div>
+        <div class="price-card"><span class="price-name">Коррекция над губой нитью</span><span class="price-amount">1 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Коррекция лица нитью</span><span class="price-amount">4 000–5 000 ₸</span></div>
+      </div>
+    </div>
+
+    <!-- Макияж -->
+    <div class="tab-pane" id="tab-makeup" role="tabpanel" aria-labelledby="btn-makeup">
+      <div class="price-grid">
+        <div class="price-card"><span class="price-name">Дневной макияж</span><span class="price-amount">15 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Вечерний макияж</span><span class="price-amount">17 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Свадебный макияж</span><span class="price-amount">20 000 ₸</span></div>
+      </div>
+    </div>
+
+    <!-- Депиляция -->
+    <div class="tab-pane" id="tab-depil" role="tabpanel" aria-labelledby="btn-depil">
+      <div class="price-grid">
+        <div class="price-card"><span class="price-name">Лицо</span><span class="price-amount">6 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Подмышечные впадины</span><span class="price-amount">3 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Руки</span><span class="price-amount">3 500–4 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Ноги</span><span class="price-amount">4 500–5 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Усики</span><span class="price-amount">1 500 ₸</span></div>
+        <div class="price-card"><span class="price-name">Нос</span><span class="price-amount">2 000 ₸</span></div>
+        <div class="price-card"><span class="price-name">Бикини</span><span class="price-amount">6 000–7 000 ₸</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider-floral">
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+    <circle cx="14" cy="14" r="5"  fill="#C9A84C" opacity=".7"/>
+    <circle cx="14" cy="14" r="2"  fill="#B8963E"/>
+    <circle cx="4"  cy="14" r="2"  fill="#C9A84C" opacity=".5"/>
+    <circle cx="24" cy="14" r="2"  fill="#C9A84C" opacity=".5"/>
+    <circle cx="14" cy="4"  r="2"  fill="#C9A84C" opacity=".5"/>
+    <circle cx="14" cy="24" r="2"  fill="#C9A84C" opacity=".5"/>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════════
+     ABOUT
+══════════════════════════════════ -->
+<section class="section section-pink" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Text side -->
+      <div class="about-text reveal">
+        <p class="sec-label">О нас</p>
+        <h2 class="sec-title" id="about-title">Место, где рождается <em>красота</em></h2>
+        <p>
+          Noble Beauty — уютный салон красоты в Алматы, где каждая клиентка получает
+          индивидуальный подход и искреннюю заботу. Мы создаём пространство, в котором
+          вы можете полностью расслабиться и довериться мастерам.
+        </p>
+        <p>
+          Наши специалисты регулярно проходят обучение и используют только проверенные
+          материалы премиум-класса — чтобы результат радовал вас как можно дольше.
+        </p>
+        <div style="margin-top:28px;">
+          <a href="https://www.instagram.com/noble_beauty_almaty_"
+             target="_blank" rel="noopener noreferrer"
+             style="display:inline-flex;align-items:center;gap:8px;font-size:.875rem;color:var(--rose-lt);text-decoration:none;font-weight:500;transition:color .2s;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            @noble_beauty_almaty_
+          </a>
+        </div>
+      </div>
+
+      <!-- Feature cards -->
+      <div class="feat-grid">
+        <div class="feat-card reveal reveal-delay-1">
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="feat-title">Качество</div>
+          <div class="feat-desc">Только проверенные материалы и профессиональные инструменты</div>
+        </div>
+
+        <div class="feat-card reveal reveal-delay-2">
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="feat-title">Удобство</div>
+          <div class="feat-desc">Пн–Вс 09:00–20:00, по предварительной записи</div>
+        </div>
+
+        <div class="feat-card reveal reveal-delay-3">
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <div class="feat-title">Забота</div>
+          <div class="feat-desc">Индивидуальный подход к каждой клиентке</div>
+        </div>
+
+        <div class="feat-card reveal reveal-delay-4">
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="6"/>
+              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+            </svg>
+          </div>
+          <div class="feat-title">Мастерство</div>
+          <div class="feat-desc">Опытные мастера, постоянно совершенствующие навыки</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider-floral">
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+    <circle cx="14" cy="14" r="5"  fill="#C9A84C" opacity=".7"/>
+    <circle cx="14" cy="14" r="2"  fill="#B8963E"/>
+    <circle cx="4"  cy="14" r="2"  fill="#C9A84C" opacity=".5"/>
+    <circle cx="24" cy="14" r="2"  fill="#C9A84C" opacity=".5"/>
+    <circle cx="14" cy="4"  r="2"  fill="#C9A84C" opacity=".5"/>
+    <circle cx="14" cy="24" r="2"  fill="#C9A84C" opacity=".5"/>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════════
+     CONTACTS
+══════════════════════════════════ -->
+<section class="section" id="contacts" aria-labelledby="contacts-title">
+  <div class="container">
+
+    <div class="sec-header reveal">
+      <p class="sec-label">Контакты</p>
+      <h2 class="sec-title" id="contacts-title">Найдите <em>нас</em></h2>
+    </div>
+
+    <div class="contacts-grid">
+
+      <!-- Info card -->
+      <div class="contact-card reveal">
+        <h3>Информация о салоне</h3>
+
+        <div class="info-row">
+          <div class="info-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="info-body">
+            <div class="info-label">Часы работы</div>
+            <div class="info-value">Пн–Вс: 09:00–20:00<br><span style="font-size:.875rem;opacity:.8;">По предварительной записи</span></div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </div>
+          <div class="info-body">
+            <div class="info-label">Оплата</div>
+            <div class="info-value">Наличные · Банковская карта</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="10" r="3"/>
+              <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/>
+            </svg>
+          </div>
+          <div class="info-body">
+            <div class="info-label">Адрес</div>
+            <div class="info-value">ул. Усенова, 7<br>Калкаман-2, Наурызбайский район<br>Алматы, 050006</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="access-badge" role="note" aria-label="Доступная среда">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="5" r="2"/>
+              <path d="M5 22l4-8 3 3 4-9"/>
+              <path d="M12 13l2.5 4.5"/>
+            </svg>
+            ♿ Пандус — доступный вход для людей с инвалидностью
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA card -->
+      <div class="contact-card reveal reveal-delay-2">
+        <h3>Записаться</h3>
+        <p style="font-size:.9375rem; color:var(--muted); line-height:1.7; margin-bottom:4px;">
+          Выберите удобный способ — Instagram, WhatsApp или найдите нас в 2GIS.
+        </p>
+
+        <div class="cta-stack">
+          <a href="https://www.instagram.com/noble_beauty_almaty_"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-block btn-ig"
+             aria-label="Instagram @noble_beauty_almaty_">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            Instagram @noble_beauty_almaty_
+          </a>
+          <a href="https://2gis.kz/almaty/firm/70000001082039828"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-block btn-2gis"
+             aria-label="Открыть Noble Beauty в 2GIS">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="10" r="3"/>
+              <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/>
+            </svg>
+            Открыть в 2GIS
+          </a>
+          <a href="https://api.whatsapp.com/send/?phone=77020474628&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C+%D1%85%D0%BE%D1%87%D1%83+%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F&type=phone_number&app_absent=0"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-block btn-wa"
+             aria-label="Написать в WhatsApp +7 702 047 46 28">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+            </svg>
+            Написать в WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer>
+  <!-- subtle floral bg -->
+  <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.06;">
+    <svg viewBox="0 0 400 200" style="width:400px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)">
+      <ellipse cx="200" cy="100" rx="80" ry="58" fill="#C9A84C"/>
+      <ellipse cx="120" cy="100" rx="50" ry="36" fill="#C9A84C"/>
+      <ellipse cx="280" cy="100" rx="50" ry="36" fill="#C9A84C"/>
+    </svg>
+  </div>
+
+  <div style="position:relative;z-index:1;">
+    <div class="footer-logo">Noble Beauty</div>
+    <div class="footer-script">beauty &amp; care</div>
+
+    <nav class="footer-links" aria-label="Ссылки в футере">
+      <a href="#services">Услуги</a>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+      <a href="https://www.instagram.com/noble_beauty_almaty_" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://2gis.kz/almaty/firm/70000001082039828"  target="_blank" rel="noopener noreferrer">2GIS</a>
+    </nav>
+
+    <p class="footer-copy">© 2025 Noble Beauty · Алматы, Казахстан · Все права защищены</p>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+  'use strict';
+
+  /* ── Mobile Menu ── */
+  const hamburger   = document.getElementById('hamburger');
+  const mobileMenu  = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  // close on link click
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // close on outside click
+  document.addEventListener('click', e => {
+    if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* ── Price Tabs ── */
+  const tabBtns  = document.querySelectorAll('.tab-btn');
+  const tabPanes = document.querySelectorAll('.tab-pane');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      tabPanes.forEach(p => p.classList.remove('active'));
+
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ── Intersection Observer (reveal) ── */
+  const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReducedMotion) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+  } else {
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+  }
+
+  /* ── Nav active highlight on scroll ── */
+  const sections = document.querySelectorAll('section[id], .section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+
+  const sectionObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => {
+          a.style.color = '';
+          if (a.getAttribute('href') === '#' + entry.target.id) {
+            a.style.color = 'var(--gold-dk)';
+          }
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => sectionObs.observe(s));
+</script>
+
+</body>
+</html>
